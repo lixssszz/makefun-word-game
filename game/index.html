@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dovetail — the word game where words share their letters</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23e04f27'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="brand">
+      <h1>DOVE<b>TAIL</b></h1>
+      <p>Join each word to the end of the last one</p>
+    </div>
+    <div class="stat">
+      <span class="stat-label">Score</span>
+      <span id="score" class="stat-value">0</span>
+    </div>
+    <div class="stat supply">
+      <span class="stat-label">New letters left</span>
+      <div class="supply-row"><span id="supply-count" class="stat-value">30</span><div id="supply-pips" aria-hidden="true"></div></div>
+    </div>
+    <div class="stat">
+      <span class="stat-label">Best</span>
+      <span id="best" class="stat-value">0</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="play" aria-label="Game board">
+      <div id="board" class="board"><div class="strip"></div></div>
+      <div id="tails" class="tails"></div>
+      <p id="message" class="message" role="status" aria-live="polite"></p>
+      <div class="controls">
+        <div id="keys" class="keys"></div>
+        <div class="run-buttons">
+          <button type="button" id="fresh-word">Fresh word <small>Tab · −3 letters</small></button>
+          <button type="button" id="stop-run">End run <small>Esc twice</small></button>
+          <button type="button" id="sound-toggle">Sound on</button>
+        </div>
+      </div>
+      <div id="summary" class="summary" hidden></div>
+    </section>
+
+    <aside class="how" aria-label="How to play">
+      <h2>How to play</h2>
+      <ol>
+        <li>
+          <strong>Start your word with the end of the last word.</strong>
+          <div class="example" aria-label="PLANT then ANTLER, sharing ANT">
+            <div><span>P</span><span>L</span><span class="lent">A</span><span class="lent">N</span><span class="lent">T</span></div>
+            <div class="second"><span class="joint">A</span><span class="joint">N</span><span class="joint">T</span><span>L</span><span>E</span><span>R</span><em>+36</em></div>
+          </div>
+        </li>
+        <li><strong>Shared letters score.</strong> Points = word length × shared letters. Share <b>3 or more</b> and it doubles.</li>
+        <li><strong>New letters cost.</strong> You have 30. Use the very last one for a <b>+25</b> clean finish.</li>
+      </ol>
+      <h3>Controls</h3>
+      <ul class="controls-list">
+        <li><kbd>A</kbd>–<kbd>Z</kbd> type <span>or click the keys</span></li>
+        <li><kbd>Enter</kbd> join the word</li>
+        <li><kbd>⌫</kbd> erase a letter</li>
+        <li><kbd>Tab</kbd> fresh word, −3 letters</li>
+        <li><kbd>Esc</kbd> end the run</li>
+      </ul>
+    </aside>
+  </main>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
